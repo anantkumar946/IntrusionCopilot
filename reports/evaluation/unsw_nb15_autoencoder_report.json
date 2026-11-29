@@ -1,0 +1,147 @@
+{
+  "dataset": "unsw_nb15",
+  "random_seed": 42,
+  "input_dim": 60,
+  "architecture": {
+    "hidden_dims": [
+      32,
+      16
+    ],
+    "latent_dim": 8,
+    "dropout": 0.1,
+    "total_params": 5668
+  },
+  "training": {
+    "benign_train_rows_total": 43911,
+    "benign_train_rows_used": 43911,
+    "epochs_run": 30,
+    "best_val_benign_mse": 0.164249,
+    "train_seconds": 8.24
+  },
+  "calibration": {
+    "chosen_threshold": 0.246276,
+    "selection_strategy": "val_f1_optimal_with_fpr_le_0.15",
+    "validation_metrics_at_chosen_threshold": {
+      "val_f1": 0.5277,
+      "val_precision": 0.7211,
+      "val_recall": 0.416,
+      "val_fpr": 0.148258
+    },
+    "benign_val_mse_stats": {
+      "median": 0.074694,
+      "mean": 0.164249,
+      "p95": 0.605379,
+      "p99": 1.555286
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.69953,
+    "pr_auc": 0.60573,
+    "at_chosen_threshold": {
+      "threshold": 0.246276,
+      "accuracy": 0.6774,
+      "precision": 0.5592,
+      "recall": 0.4436,
+      "f1": 0.4947,
+      "operational_fpr": 0.193299,
+      "operational_fnr": 0.556425,
+      "confusion": {
+        "true_negatives": 27231,
+        "false_positives": 6525,
+        "false_negatives": 10384,
+        "true_positives": 8278,
+        "false_positive_rate": 0.193299,
+        "false_negative_rate": 0.556425
+      }
+    },
+    "at_benign_p95_baseline": {
+      "threshold": 0.605379,
+      "accuracy": 0.7029,
+      "precision": 0.692,
+      "recall": 0.2985,
+      "f1": 0.4171,
+      "operational_fpr": 0.073439,
+      "operational_fnr": 0.701533,
+      "confusion": {
+        "true_negatives": 31277,
+        "false_positives": 2479,
+        "false_negatives": 13092,
+        "true_positives": 5570,
+        "false_positive_rate": 0.073439,
+        "false_negative_rate": 0.701533
+      }
+    },
+    "per_class_detection": {
+      "Normal": {
+        "support": 33756,
+        "flagged_count": 6525,
+        "flag_rate": 0.1933,
+        "median_anomaly_score": 0.2765
+      },
+      "Analysis": {
+        "support": 58,
+        "flagged_count": 4,
+        "flag_rate": 0.069,
+        "median_anomaly_score": 0.1939
+      },
+      "Backdoor": {
+        "support": 57,
+        "flagged_count": 8,
+        "flag_rate": 0.1404,
+        "median_anomaly_score": 0.2691
+      },
+      "DoS": {
+        "support": 1163,
+        "flagged_count": 440,
+        "flag_rate": 0.3783,
+        "median_anomaly_score": 0.3918
+      },
+      "Exploits": {
+        "support": 7041,
+        "flagged_count": 3662,
+        "flag_rate": 0.5201,
+        "median_anomaly_score": 0.528
+      },
+      "Fuzzers": {
+        "support": 4321,
+        "flagged_count": 1094,
+        "flag_rate": 0.2532,
+        "median_anomaly_score": 0.2903
+      },
+      "Generic": {
+        "support": 3399,
+        "flagged_count": 2889,
+        "flag_rate": 0.85,
+        "median_anomaly_score": 0.7559
+      },
+      "Reconnaissance": {
+        "support": 2215,
+        "flagged_count": 141,
+        "flag_rate": 0.0637,
+        "median_anomaly_score": 0.2296
+      },
+      "Shellcode": {
+        "support": 365,
+        "flagged_count": 26,
+        "flag_rate": 0.0712,
+        "median_anomaly_score": 0.3401
+      },
+      "Worms": {
+        "support": 43,
+        "flagged_count": 14,
+        "flag_rate": 0.3256,
+        "median_anomaly_score": 0.4367
+      }
+    }
+  },
+  "latency": {
+    "single_flow_runs": 100,
+    "single_flow_median_ms": 5.666,
+    "single_flow_p95_ms": 6.51,
+    "batch_size": 10000,
+    "batch_total_ms": 39.28,
+    "ms_per_1000_flows": 3.928
+  },
+  "artifact_path": "artifacts\\models\\unsw_nb15\\autoencoder.keras",
+  "artifact_size_mb": 0.133
+}

@@ -6,6 +6,20 @@
     "single_flow_runs": 100,
     "batch_size": 10000
   },
+  "autoencoder": {
+    "hidden_dims": [32, 16],
+    "latent_dim": 8,
+    "dropout": 0.1,
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "epochs": 30,
+    "early_stopping_patience": 5,
+    "max_fpr_for_threshold": 0.15,
+    "max_benign_train_samples": {
+      "unsw_nb15": 100000,
+      "cicids2017": 250000
+    }
+  },
   "unsw_nb15": {
     "rf": {
       "n_estimators": 150,
