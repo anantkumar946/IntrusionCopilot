@@ -1,0 +1,177 @@
+{
+  "dataset": "cicids2017",
+  "random_seed": 42,
+  "input_dim": 72,
+  "architecture": {
+    "hidden_dims": [
+      32,
+      16
+    ],
+    "latent_dim": 8,
+    "dropout": 0.1,
+    "total_params": 6448
+  },
+  "training": {
+    "benign_train_rows_total": 1451072,
+    "benign_train_rows_used": 250000,
+    "epochs_run": 30,
+    "best_val_benign_mse": 0.329928,
+    "train_seconds": 46.31
+  },
+  "calibration": {
+    "chosen_threshold": 2.39857,
+    "selection_strategy": "val_f1_optimal_with_fpr_le_0.15",
+    "validation_metrics_at_chosen_threshold": {
+      "val_f1": 0.7166,
+      "val_precision": 0.9127,
+      "val_recall": 0.5899,
+      "val_fpr": 0.011578
+    },
+    "benign_val_mse_stats": {
+      "median": 0.097586,
+      "mean": 0.329928,
+      "p95": 1.348771,
+      "p99": 2.545753
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.89752,
+    "pr_auc": 0.7531,
+    "at_chosen_threshold": {
+      "threshold": 2.39857,
+      "accuracy": 0.9205,
+      "precision": 0.9137,
+      "recall": 0.5881,
+      "f1": 0.7156,
+      "operational_fpr": 0.011394,
+      "operational_fnr": 0.411864,
+      "confusion": {
+        "true_negatives": 307402,
+        "false_positives": 3543,
+        "false_negatives": 26265,
+        "true_positives": 37506,
+        "false_positive_rate": 0.011394,
+        "false_negative_rate": 0.411864
+      }
+    },
+    "at_benign_p95_baseline": {
+      "threshold": 1.348771,
+      "accuracy": 0.8973,
+      "precision": 0.7241,
+      "recall": 0.6409,
+      "f1": 0.68,
+      "operational_fpr": 0.050089,
+      "operational_fnr": 0.359097,
+      "confusion": {
+        "true_negatives": 295370,
+        "false_positives": 15575,
+        "false_negatives": 22900,
+        "true_positives": 40871,
+        "false_positive_rate": 0.050089,
+        "false_negative_rate": 0.359097
+      }
+    },
+    "per_class_detection": {
+      "BENIGN": {
+        "support": 310945,
+        "flagged_count": 3543,
+        "flag_rate": 0.0114,
+        "median_anomaly_score": 0.0393
+      },
+      "Bot": {
+        "support": 293,
+        "flagged_count": 10,
+        "flag_rate": 0.0341,
+        "median_anomaly_score": 0.4107
+      },
+      "DDoS": {
+        "support": 19202,
+        "flagged_count": 12211,
+        "flag_rate": 0.6359,
+        "median_anomaly_score": 0.5875
+      },
+      "DoS GoldenEye": {
+        "support": 1542,
+        "flagged_count": 1103,
+        "flag_rate": 0.7153,
+        "median_anomaly_score": 0.5987
+      },
+      "DoS Hulk": {
+        "support": 25905,
+        "flagged_count": 23175,
+        "flag_rate": 0.8946,
+        "median_anomaly_score": 0.5885
+      },
+      "DoS Slowhttptest": {
+        "support": 784,
+        "flagged_count": 536,
+        "flag_rate": 0.6837,
+        "median_anomaly_score": 0.5783
+      },
+      "DoS slowloris": {
+        "support": 806,
+        "flagged_count": 262,
+        "flag_rate": 0.3251,
+        "median_anomaly_score": 0.4065
+      },
+      "FTP-Patator": {
+        "support": 890,
+        "flagged_count": 0,
+        "flag_rate": 0.0,
+        "median_anomaly_score": 0.3659
+      },
+      "Heartbleed": {
+        "support": 2,
+        "flagged_count": 2,
+        "flag_rate": 1.0,
+        "median_anomaly_score": 0.516
+      },
+      "Infiltration": {
+        "support": 5,
+        "flagged_count": 2,
+        "flag_rate": 0.4,
+        "median_anomaly_score": 0.4804
+      },
+      "PortScan": {
+        "support": 13538,
+        "flagged_count": 16,
+        "flag_rate": 0.0012,
+        "median_anomaly_score": 0.1033
+      },
+      "SSH-Patator": {
+        "support": 483,
+        "flagged_count": 176,
+        "flag_rate": 0.3644,
+        "median_anomaly_score": 0.4836
+      },
+      "Web Attack - Brute Force": {
+        "support": 221,
+        "flagged_count": 11,
+        "flag_rate": 0.0498,
+        "median_anomaly_score": 0.0541
+      },
+      "Web Attack - Sql Injection": {
+        "support": 3,
+        "flagged_count": 0,
+        "flag_rate": 0.0,
+        "median_anomaly_score": 0.41
+      },
+      "Web Attack - XSS": {
+        "support": 97,
+        "flagged_count": 2,
+        "flag_rate": 0.0206,
+        "median_anomaly_score": 0.0519
+      }
+    }
+  },
+  "latency": {
+    "single_flow_runs": 100,
+    "single_flow_median_ms": 5.762,
+    "single_flow_p95_ms": 6.342,
+    "batch_size": 10000,
+    "batch_total_ms": 41.39,
+    "ms_per_1000_flows": 4.139
+  },
+  "artifact_path": "artifacts\\models\\cicids2017\\autoencoder.keras",
+  "artifact_size_mb": 0.142
+}
